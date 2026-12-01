@@ -75,7 +75,8 @@ DOMAIN-SUFFIX,okemby.org
 # Potdot
 DOMAIN-SUFFIX,potdot.de
 # Fworks
-DOMAIN-KEYWORD,fworks-emby
+DOMAIN-SUFFIX,fworks-emby.sylu.cc
+DOMAIN-SUFFIX,fworks-emby.webn.cc
 # SNTP
 DOMAIN-SUFFIX,cn2gias.uk
 # SaturDay
