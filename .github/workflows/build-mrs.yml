@@ -35,8 +35,15 @@ jobs:
             base=$(basename "$f" .list)
             # cloudflare.list is an IP list, already handled above
             if [ "$base" = "cloudflare" ]; then continue; fi
-            # strip comments and empty lines, wrap in yaml payload for domain convert
-            { echo "payload:"; grep -vE '^\s*#|^\s*$' "$f" | sed 's/^/  - /'; } > "/tmp/${base}.yaml"
+            # domain behavior expects plain domain patterns, NOT full Clash rules:
+            #   DOMAIN-SUFFIX,example.com -> +.example.com
+            #   DOMAIN,example.com        -> example.com
+            # DOMAIN-KEYWORD / DOMAIN-REGEX cannot be expressed in a domain
+            # rule-set; those lines are dropped with a warning (put them in
+            # the main config as plain rules instead)
+            dropped=$(grep -E '^DOMAIN-KEYWORD,|^DOMAIN-REGEX,' "$f" || true)
+            if [ -n "$dropped" ]; then echo "WARNING: $base.list: dropped lines not expressible in domain .mrs:"; echo "$dropped"; fi
+            { echo "payload:"; grep -vE '^\s*#|^\s*$' "$f" | sed -E -e '/^DOMAIN-KEYWORD,/d' -e '/^DOMAIN-REGEX,/d' -e 's/^DOMAIN-SUFFIX,/+./' -e 's/^DOMAIN,//' | sed 's/^/  - /'; } > "/tmp/${base}.yaml"
             ./mihomo convert-ruleset domain yaml "/tmp/${base}.yaml" "rule/${base}.mrs"
           done
 
