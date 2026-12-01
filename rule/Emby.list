@@ -54,8 +54,6 @@ DOMAIN-SUFFIX,cr18.eu.org
 DOMAIN-SUFFIX,ichinosekotomi.com
 # EMOS
 DOMAIN-SUFFIX,emos.best
-# Gousen
-DOMAIN-SUFFIX,eoos.top
 # Hohai
 DOMAIN-SUFFIX,hohai.eu.org
 # Msky
@@ -64,6 +62,9 @@ DOMAIN-SUFFIX,3msky.com
 DOMAIN-SUFFIX,mygo3.agagag.eu.org
 # Mirai
 DOMAIN-SUFFIX,miraiemby.com
+# Monta
+DOMAIN-SUFFIX,montahd.com/
+DOMAIN-SUFFIX,eoos.top
 # Nox
 DOMAIN-SUFFIX,inemby.us.ci
 # Nyaovo
@@ -72,8 +73,6 @@ DOMAIN-SUFFIX,nay.007.us.kg
 DOMAIN-SUFFIX,bangumi.ca
 # OkEmby
 DOMAIN-SUFFIX,okemby.org
-# Potdot
-DOMAIN-SUFFIX,potdot.de
 # Fworks
 DOMAIN-SUFFIX,fworks-emby.sylu.cc
 DOMAIN-SUFFIX,fworks-emby.webn.cc
