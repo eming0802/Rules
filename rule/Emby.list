@@ -64,24 +64,24 @@ DOMAIN-SUFFIX,fworks-emby.sylu.cc
 DOMAIN-SUFFIX,fworks-emby.webn.cc
 # Hohai
 DOMAIN-SUFFIX,hohai.eu.org
+# Msky
+DOMAIN-SUFFIX,3msky.com
+# Mygo
+DOMAIN-SUFFIX,mygo3.agagag.eu.org
 # Mirai
 DOMAIN-SUFFIX,miraiemby.com
 # Monta
 DOMAIN-SUFFIX,montahd.com
 DOMAIN-SUFFIX,eoos.top
-# Msky
-DOMAIN-SUFFIX,3msky.com
-# Mygo
-DOMAIN-SUFFIX,mygo3.agagag.eu.org
-# NyaMedia
-DOMAIN-SUFFIX,bangumi.ca
 # Nyaovo
 DOMAIN-SUFFIX,nay.007.us.kg
+# NyaMedia
+DOMAIN-SUFFIX,bangumi.ca
 # OkEmby
 DOMAIN-SUFFIX,okemby.org
 # Paul
 DOMAIN-SUFFIX,imetyou.top
-# SaturDay
-DOMAIN-SUFFIX,saturdayent.top
 # SNTP
 DOMAIN-SUFFIX,cn2gias.uk
+# SaturDay
+DOMAIN-SUFFIX,saturdayent.top
