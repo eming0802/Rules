@@ -29,7 +29,8 @@ DOMAIN-SUFFIX,lyj.ysz.dpdns.org
 # 龟仙屋
 DOMAIN-SUFFIX,gxwplay.com
 # 茶百道
-DOMAIN-SUFFIX,chapanda.site
+DOMAIN,live.chapanda.site
+DOMAIN,live.chapanda.sbs
 # 略略略
 DOMAIN-SUFFIX,5671234.xyz
 # 飞了个喵
