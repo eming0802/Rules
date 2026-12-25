@@ -1,0 +1,573 @@
+listeners:
+  - name: ebpf-in
+    type: ebpf
+    local:
+      enable: true
+      data-plane: cgroup
+      cgroup-path: ""
+      dns-mode: hijack
+      ipv6: false
+      bypass-private-address: true
+      bypass-exclude:
+      bypass-rule-set:
+        - 🇨🇳 China_IP
+        - ☁️ CloudFlare
+      include-uid: []
+      include-uid-range: []
+      exclude-uid: []
+      exclude-uid-range: []
+      include-android-user: []
+      include-package: []
+      exclude-package: []
+      bypass-port: []
+      bypass-port-range: []
+    shared:
+      enable: true
+      data-plane: socket_assign
+      interface: [wlan2]
+      dns-mode: hijack
+      ipv6: false
+      bypass-private-address: true
+      bypass-exclude:
+      bypass-rule-set:
+        - 🇨🇳 China_IP
+        - ☁️ CloudFlare
+      include-source-cidr: []
+      exclude-source-cidr: []
+      include-mac-address: []
+      exclude-mac-address: []
+      bypass-port: []
+      bypass-port-range: []
+mixed-port: 7890
+redir-port: 9797
+tproxy-port: 9898
+ipv6: false
+mode: rule
+allow-lan: true
+unified-delay: true
+tcp-concurrent: true
+log-level: silent
+find-process-mode: "off"
+global-ua: clash.meta
+
+updatetime: &Time 86400
+
+external-controller: 127.0.0.1:9090
+external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip"
+external-ui: "./webroot/Zash/"
+secret: ""
+
+ntp:
+  enable: true
+  write-to-system: true
+  server: ntp.ntsc.ac.cn
+  port: 123
+  interval: 3600
+
+P: &P
+  type: http
+  interval: *Time
+  proxy: 订阅更新
+  override:
+    skip-cert-verify: true
+    udp: true
+  header:
+    User-Agent:
+      - "ClashMetaForAndroid/v2.11.26"
+
+smart: &smart
+  type: smart
+  prefer-asn: true
+  prefer-udp: true
+  penalize-unstable: true
+  url: "https://www.gstatic.com/generate_204"
+  interval: 300
+  timeout: 5000
+  lazy: true
+
+CFsmart: &CFsmart
+  <<: *smart
+  sticky: true
+  prefer-udp: false
+  interval: 600
+  timeout: 3000
+
+health: &health
+  enable: true
+  url: "https://www.gstatic.com/generate_204"
+  interval: 3600
+  timeout: 5000
+  tolerance: 20
+  lazy: true
+
+home: &home
+  <<: *health
+  interval: 1800
+  timeout: 10000
+
+A: &A
+  use:
+    - 1.魔戒
+    - 2.良心云
+    - 3.CF优选
+
+proxy-providers:
+  1.魔戒:
+    <<: *P
+    path: ./proxies/1.魔戒.yaml
+    url: "https://example.com/subscription-1"
+    health-check: *health
+  2.良心云:
+    <<: *P
+    path: ./proxies/2.良心云.yaml
+    url: "https://example.com/subscription-2"
+    health-check: *health
+  3.CF优选:
+    <<: *P
+    path: ./proxies/3.CF优选.yaml
+    url: "https://example.com/subscription-3"
+    health-check: *health
+  4.全球家宽:
+    <<: *P
+    path: ./proxies/4.全球家宽.yaml
+    url: "https://example.com/subscription-4"
+    health-check: *home
+
+geox-url:
+  asn: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb"
+geo-auto-update: true
+geo-update-interval: 24
+
+profile:
+  store-selected: true
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 5228, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-dst-address:
+    - "2409:8c20:5c64:2000::/56"
+  skip-domain:
+    - "+.xiaomi.com"
+    - "+.mi.com"
+    - "+.miui.com"
+    - "+.mipush.com"
+    - "+.micloud.xiaomi.net"
+    - "+.mifile.cn"
+    - "+.wechat.com"
+    - "+.qpic.cn"
+    - "+.qq.com"
+    - "+.alipay.com"
+    - "+.alipayobjects.com"
+    - "+.alipaydeveloper.com"
+    - "+.weibo.com"
+    - "+.weibo.cn"
+    - "+.sinaimg.cn"
+    - "+.taobao.com"
+    - "+.tmall.com"
+    - "+.oray.com"
+    - "+.sunlogin.net"
+    - "+.vivox.com"
+
+dns:
+  enable: true
+  use-hosts: true
+  ipv6: false
+  prefer-h3: false
+  cache-algorithm: arc
+  listen: 0.0.0.0:1053
+  respect-rules: false
+  enhanced-mode: redir-host
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    "RULE-SET:🔰 Ads":
+      - rcode://name_error
+    "RULE-SET:🧩 WebRTC":
+      - rcode://name_error
+    "RULE-SET:🍎 Apple":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "RULE-SET:🌀 GoogleFCM":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "RULE-SET:🎈 Direct":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "RULE-SET:🇨🇳 China":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+    "RULE-SET:💠 Connectivity":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  nameserver:
+    - https://dns.google/dns-query#DNS连接
+    - https://cloudflare-dns.com/dns-query#DNS连接
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+
+hosts:
+  'services.googleapis.cn': 'services.googleapis.com'
+  '+.mcdn.bilivideo.com': ['0.0.0.0']
+  '+.mcdn.bilivideo.cn': ['0.0.0.0']
+
+proxies:
+  - {name: 🌐 本地直连, type: direct, udp: true}
+  - {name: ⛔️ 禁止连接, type: reject}
+  - {name: 🌐 DNS劫持, type: dns}
+
+proxy_groups: &proxy_groups
+  type: select
+  proxies:
+    - 节点选择
+    - 自动选择
+    - CF优选
+    - Emby专用
+    - 狮城节点
+    - 香港节点
+    - 日本节点
+    - 美国节点
+    - 全球家宽
+    - 🌐 本地直连
+  <<: *A
+
+proxy-groups:
+  - name: 节点选择
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Proxy.png"
+    type: select
+    proxies:
+      - 自动选择
+      - CF优选
+      - 狮城节点
+      - 香港节点
+      - 日本节点
+      - 美国节点
+      - 全球家宽
+    <<: *A
+
+  - name: AI
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png"
+    <<: *proxy_groups
+
+  - name: Emby
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Emby.png"
+    type: select
+    proxies:
+      - 节点选择
+      - 🌐 本地直连
+      - CF优选
+      - Emby专用
+    <<: *A
+
+  - name: Media
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png"
+    <<: *proxy_groups
+
+  - name: Apple
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple_2.png"
+    <<: *proxy_groups
+
+  - name: Telegram
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Telegram_X.png"
+    <<: *proxy_groups
+
+  - name: GitHub
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png"
+    <<: *proxy_groups
+
+  - name: Google
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png"
+    <<: *proxy_groups
+
+  - name: Steam
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Steam.png"
+    <<: *proxy_groups
+
+  - name: Game
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Game.png"
+    <<: *proxy_groups
+
+  - name: Microsoft
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png"
+    <<: *proxy_groups
+
+  - name: 漏网之鱼
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png"
+    <<: *proxy_groups
+
+  - name: 订阅更新
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Airport.png"
+    type: select
+    proxies:
+      - 🌐 本地直连
+      - 节点选择
+
+  - name: DNS连接
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Server.png"
+    <<: *proxy_groups
+
+  - name: 广告拦截
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Reject.png"
+    type: select
+    proxies:
+      - ⛔️ 禁止连接
+      - 🌐 DNS劫持
+      - REJECT-DROP
+      - PASS
+
+  - name: WebRTC
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Round_Robin.png"
+    type: select
+    proxies:
+      - ⛔️ 禁止连接
+      - 🌐 DNS劫持
+      - REJECT-DROP
+      - PASS
+
+  - name: 自动选择
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Auto.png"
+    <<: *smart
+    use:
+      - 1.魔戒
+      - 2.良心云
+
+  - name: 全球家宽
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png"
+    type: select
+    use:
+      - 4.全球家宽
+
+  - name: CF优选
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Cloudflare.png"
+    <<: *CFsmart
+    use:
+      - 3.CF优选
+
+  - name: Emby专用
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Rocket.png"
+    filter: "^(?=.*(高速|专线))^((?!(香港|台湾|日本|美国|韩国)).)*$"
+    sticky: true
+    <<: *smart
+    use:
+      - 2.良心云
+
+  - name: 狮城节点
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png"
+    filter: "^(?=.*(新加坡|坡|狮城|SG|Singapore)).*$"
+    <<: *smart
+    use:
+      - 1.魔戒
+      - 2.良心云
+
+  - name: 香港节点
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png"
+    filter: "^(?=.*(港|HK|hk|Hong Kong|HongKong|hongkong)).*$"
+    <<: *smart
+    use:
+      - 1.魔戒
+      - 2.良心云
+
+  - name: 日本节点
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png"
+    filter: "^(?=.*(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)).*$"
+    <<: *smart
+    use:
+      - 1.魔戒
+      - 2.良心云
+
+  - name: 美国节点
+    icon: "https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png"
+    filter: "^(?=.*(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)).*$"
+    <<: *smart
+    use:
+      - 1.魔戒
+      - 2.良心云
+
+rule-anchor:
+  Classical: &Classical
+    {type: http, behavior: classical, format: text, interval: *Time}
+  IPCIDR: &IPCIDR
+    {type: http, behavior: ipcidr, format: mrs, interval: *Time}
+  Domain: &Domain
+    {type: http, behavior: domain, format: mrs, interval: *Time}
+
+rule-providers:
+  🔰 Ads:
+    <<: *Domain
+    path: ./rule/Ads.mrs
+    url: "https://raw.githubusercontent.com/privacy-protection-tools/anti-ad.github.io/master/docs/mihomo.mrs"
+
+  🤖 AI:
+    <<: *Domain
+    path: ./rule/AI.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"
+
+  🍎 Apple:
+    <<: *Domain
+    path: ./rule/Apple.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geosite/apple.mrs"
+
+  🍎 Apple_IP:
+    <<: *IPCIDR
+    path: ./rule/Apple_IP.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/apple.mrs"
+
+  🇨🇳 China:
+    <<: *Domain
+    path: ./rule/CN.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geosite/cn.mrs"
+
+  🇨🇳 China_IP:
+    <<: *IPCIDR
+    path: ./rule/CN_IP.mrs
+    url: "https://github.com/X-Shelby/geoip/releases/download/latest/cn.mrs"
+
+  ☁️ CloudFlare:
+    <<: *IPCIDR
+    path: ./rule/CloudFlare.mrs
+    url: "https://github.com/eming0802/Rules/raw/main/rule/cloudflare.mrs"
+
+  💠 Connectivity:
+    <<: *Domain
+    path: ./rule/Connectivity-Check.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/connectivity-check.mrs"
+
+  🎈 Direct:
+    <<: *Domain
+    path: ./rule/Direct.mrs
+    url: "https://github.com/eming0802/Rules/raw/main/rule/Direct.mrs"
+
+  🌈 Emby:
+    <<: *Domain
+    path: ./rule/Emby.mrs
+    url: "https://github.com/eming0802/Rules/raw/main/rule/Emby.mrs"
+
+  🕹️ Game:
+    <<: *Domain
+    path: ./rule/Game.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/Game/Game_OCD_Domain.mrs"
+
+  🕹️ Game_IP:
+    <<: *IPCIDR
+    path: ./rule/Game_IP.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/Game/Game_OCD_IP.mrs"
+
+  🕹️ GameDownload:
+    <<: *Domain
+    path: ./rule/GameDownload.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/Game/GameDownload/GameDownload_OCD_Domain.mrs"
+
+  🕹️ GameDownloadCN:
+    <<: *Domain
+    path: ./rule/GameDownloadCN.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/Game/GameDownloadCN/GameDownloadCN_OCD_Domain.mrs"
+
+  🐱 GitHub:
+    <<: *Domain
+    path: ./rule/GitHub.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/github.mrs"
+
+  🌀 Google:
+    <<: *Domain
+    path: ./rule/Google.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geosite/google.mrs"
+
+  🌀 Google_IP:
+    <<: *IPCIDR
+    path: ./rule/Google_IP.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/google.mrs"
+
+  🌀 GoogleFCM:
+    <<: *Domain
+    path: ./rule/GoogleFCM.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/googlefcm.mrs"
+
+  📺 Media:
+    <<: *Domain
+    path: ./rule/Media.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/GlobalMedia/GlobalMedia_OCD_Domain.mrs"
+
+  📺 Media_IP:
+    <<: *IPCIDR
+    path: ./rule/Media_IP.mrs
+    url: "https://github.com/peiyingyao/Rule-for-OCD/raw/refs/heads/master/rule/Clash/GlobalMedia/GlobalMedia_OCD_IP.mrs"
+
+  Ⓜ️ Microsoft:
+    <<: *Domain
+    path: ./rule/Microsoft.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geosite/microsoft.mrs"
+
+  ✨ Private:
+    <<: *Domain
+    path: ./rule/Private.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"
+
+  ✨ Private_IP:
+    <<: *IPCIDR
+    path: ./rule/Private_IP.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/private.mrs"
+
+  🎮 Steam:
+    <<: *Domain
+    path: ./rule/Steam.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs"
+
+  ✈️ Telegram:
+    <<: *Domain
+    path: ./rule/Telegram.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs"
+
+  ✈️ Telegram_IP:
+    <<: *IPCIDR
+    path: ./rule/Telegram_IP.mrs
+    url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/telegram.mrs"
+
+  🧩 WebRTC:
+    <<: *Classical
+    path: ./rule/WebRTC.list
+    url: "https://cdn.jsdelivr.net/gh/GitMetaio/Surfing@main/box_bll/clash/rules/WebRTC.list"
+
+rules:
+  - DST-PORT,53,🌐 DNS劫持
+  - DST-PORT,853,DNS连接
+  - RULE-SET,✨ Private,🌐 本地直连
+  - RULE-SET,✨ Private_IP,🌐 本地直连,no-resolve
+  - RULE-SET,💠 Connectivity,🌐 本地直连
+  - RULE-SET,🧩 WebRTC,WebRTC
+  - RULE-SET,🔰 Ads,广告拦截
+  - RULE-SET,🎈 Direct,🌐 本地直连
+  - RULE-SET,🍎 Apple,Apple
+  - RULE-SET,🍎 Apple_IP,Apple,no-resolve
+  - RULE-SET,🌈 Emby,Emby
+  - RULE-SET,🕹️ GameDownloadCN,Game
+  - RULE-SET,🕹️ GameDownload,Game
+  - RULE-SET,🎮 Steam,Steam
+  - RULE-SET,🕹️ Game,Game
+  - RULE-SET,🕹️ Game_IP,Game,no-resolve
+  - RULE-SET,🐱 GitHub,GitHub
+  - RULE-SET,🤖 AI,AI
+  - RULE-SET,📺 Media,Media
+  - RULE-SET,📺 Media_IP,Media,no-resolve
+  - RULE-SET,🌀 GoogleFCM,🌐 本地直连
+  - RULE-SET,🌀 Google,Google
+  - RULE-SET,🌀 Google_IP,Google,no-resolve
+  - RULE-SET,✈️ Telegram,Telegram
+  - RULE-SET,✈️ Telegram_IP,Telegram,no-resolve
+  - RULE-SET,Ⓜ️ Microsoft,Microsoft
+  - RULE-SET,🇨🇳 China,🌐 本地直连
+  - RULE-SET,🇨🇳 China_IP,🌐 本地直连,no-resolve
+  - MATCH,漏网之鱼
