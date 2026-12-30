@@ -38,6 +38,11 @@ listeners:
       exclude-mac-address: []
       bypass-port: []
       bypass-port-range: []
+  - name: muse-in
+    type: mixed
+    listen: 127.0.0.1
+    port: 7901
+    proxy: '🇸🇬 新加坡-优化-GPT'
 mixed-port: 7890
 redir-port: 9797
 tproxy-port: 9898
